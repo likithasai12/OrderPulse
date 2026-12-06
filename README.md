@@ -1,3 +1,10 @@
+DEPLOYMENT LINK :
+https://orderpulse-ajk8.onrender.com/
+
+
+
+
+
 # OrderPulse – Smart Order Tracking & Management System
 
 OrderPulse is an independent, full-stack order tracking and management web application built with **HTML5**, **CSS3**, **ES6+ JavaScript**, and **Supabase** (PostgreSQL, Row Level Security, RPCs, and Authentication).
