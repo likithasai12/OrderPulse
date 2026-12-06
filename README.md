@@ -1,7 +1,9 @@
 DEPLOYMENT LINK :
 https://orderpulse-ajk8.onrender.com/
 
-
+For sample login use:
+EMAIL:kovvurulikithasa12@gmail.com
+PASSWORD:Likki 2006
 
 
 
