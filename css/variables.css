@@ -1,0 +1,71 @@
+/* OrderPulse Design Tokens */
+:root {
+  /* Core Palette */
+  --bg-primary: #FFFFFF;
+  --bg-soft: #F2FAF9;
+  --bg-subtle: #F8FAFB;
+  --text-primary: #17263A;
+  --text-secondary: #435264;
+  --text-muted: #78838E;
+
+  --accent-primary: #2F948A;
+  --accent-primary-hover: #257A71;
+  --accent-primary-active: #1E665E;
+  --accent-secondary: #DDF2EF;
+  --accent-ring: rgba(47, 148, 138, 0.18);
+
+  --border-color: #E2E8EA;
+  --border-strong: #CBD5DC;
+
+  /* Semantic Status Colors (Calm & Harmonious with Mint/Teal Theme) */
+  --status-placed-bg: #EEF4F8;
+  --status-placed-text: #2D5270;
+  --status-confirmed-bg: #E6F4F2;
+  --status-confirmed-text: #22726A;
+  --status-processing-bg: #FDF5E6;
+  --status-processing-text: #94621A;
+  --status-shipped-bg: #EBF2FC;
+  --status-shipped-text: #2A5C99;
+  --status-out-bg: #DDF2EF;
+  --status-out-text: #1E6B63;
+  --status-delivered-bg: #E5F6EC;
+  --status-delivered-text: #1F6E43;
+  --status-cancelled-bg: #FCEEEF;
+  --status-cancelled-text: #9E333E;
+
+  --error-bg: #FDF2F3;
+  --error-border: #F3CDD1;
+  --error-text: #9E333E;
+
+  --success-bg: #E9F7F1;
+  --success-border: #BCE4D3;
+  --success-text: #1E6E4A;
+
+  --warning-bg: #FEF8EC;
+  --warning-border: #F5DEB3;
+  --warning-text: #8C5B14;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(23, 38, 58, 0.04);
+  --shadow-sm: 0 4px 12px rgba(23, 38, 58, 0.05);
+  --shadow-md: 0 12px 32px rgba(23, 38, 58, 0.07);
+  --shadow-lg: 0 20px 44px rgba(23, 38, 58, 0.09);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --container-max: 1140px;
+  --nav-height: 76px;
+}

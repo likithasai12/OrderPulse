@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – OrderPulse</title>
+  <meta name="description" content="OrderPulse administrator dashboard for viewing orders and updating tracking statuses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/track.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/env.js"></script>
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <a href="/index.html" class="brand-logo" aria-label="OrderPulse Home">
+          <svg class="brand-logo-icon" viewBox="0 0 54 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="2" y1="14" x2="12" y2="14" stroke="#17263A" stroke-width="2" stroke-linecap="round"/>
+            <line x1="5" y1="20" x2="12" y2="20" stroke="#17263A" stroke-width="2" stroke-linecap="round"/>
+            <line x1="3" y1="26" x2="12" y2="26" stroke="#17263A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M29 5L44 12.5V27.5L29 35L14 27.5V12.5L29 5Z" fill="#FFFFFF" stroke="#17263A" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M14 12.5L29 20L44 12.5" stroke="#17263A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M29 20V35" stroke="#17263A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M21.5 8.75L36.5 16.25" stroke="#2F948A" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span><span class="brand-text-order">Order</span><span class="brand-text-pulse">Pulse</span></span>
+        </a>
+        <span class="admin-header-badge">Admin</span>
+      </div>
+
+      <div class="admin-nav-right">
+        <a href="/track.html" class="nav-link" target="_blank" rel="noopener noreferrer">
+          Public Tracker
+        </a>
+        <div id="admin-user-pill" class="admin-user-pill" hidden>
+          <span id="admin-avatar" class="admin-avatar" aria-hidden="true">A</span>
+          <span id="admin-name-label" style="font-weight:600; color:var(--text-primary);">Admin</span>
+        </div>
+        <button type="button" id="admin-logout-btn" class="btn btn-secondary btn-sm">
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Protected Route Verification Guard -->
+  <div id="admin-auth-guard" class="admin-auth-guard">
+    <span class="spinner" style="width: 28px; height: 28px; border-width: 3px;"></span>
+    <p style="margin:0; font-weight:600;">Verifying administrator session...</p>
+  </div>
+
+  <!-- Main Dashboard (Hidden until authenticated admin is verified) -->
+  <main id="admin-dashboard-main" class="admin-main" hidden>
+    <div class="container">
+      <div class="dashboard-top-row">
+        <div>
+          <h1>Orders Overview</h1>
+          <p>Monitor active shipments, inspect order details, and publish status updates.</p>
+        </div>
+
+        <div class="dashboard-top-actions">
+          <button type="button" id="dashboard-refresh-btn" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"/>
+              <polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            Refresh
+          </button>
+          <button type="button" id="open-create-order-btn" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            New Order
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Metric Cards -->
+      <section class="stats-grid" aria-label="Order summary statistics">
+        <article class="card stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Total Orders</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+            </span>
+          </div>
+          <div id="stat-total" class="stat-value">0</div>
+          <span class="stat-sub">All recorded orders</span>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Pending Orders</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+          </div>
+          <div id="stat-pending" class="stat-value">0</div>
+          <span class="stat-sub">Placed &amp; Confirmed</span>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Processing</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </span>
+          </div>
+          <div id="stat-processing" class="stat-value">0</div>
+          <span class="stat-sub">Being prepared</span>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Shipped Orders</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13" rx="1"/>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/>
+                <circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+            </span>
+          </div>
+          <div id="stat-shipped" class="stat-value">0</div>
+          <span class="stat-sub">In transit &amp; out for delivery</span>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Delivered</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </span>
+          </div>
+          <div id="stat-delivered" class="stat-value">0</div>
+          <span class="stat-sub">Completed deliveries</span>
+        </article>
+      </section>
+
+      <!-- Orders Management Table -->
+      <section class="card orders-panel" aria-label="Orders management">
+        <div class="orders-toolbar">
+          <div class="orders-toolbar-filters">
+            <div class="input-wrapper orders-search-box">
+              <label for="orders-search-input" class="sr-only">Search by Order ID or Customer Name</label>
+              <span class="input-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </span>
+              <input
+                id="orders-search-input"
+                type="search"
+                class="input-field has-left-icon"
+                placeholder="Search by Order ID or customer name..."
+              >
+            </div>
+
+            <div class="orders-filter-select">
+              <label for="orders-status-filter" class="sr-only">Filter by status</label>
+              <select id="orders-status-filter" class="select-field">
+                <option value="ALL">All Statuses</option>
+                <option value="Order Placed">Order Placed</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <span id="orders-count-label" class="orders-count-text">0 orders</span>
+        </div>
+
+        <div id="orders-table-loading" class="table-empty-state" hidden>
+          <span class="spinner" style="width: 26px; height: 26px; border-width: 3px;"></span>
+          <p style="margin-top: 12px;">Loading orders from Supabase...</p>
+        </div>
+
+        <div id="orders-table-empty" class="table-empty-state" hidden>
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#9BB5B2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          </svg>
+          <h3>No matching orders found</h3>
+          <p id="orders-empty-sub">Try clearing your search or status filter, or create a new order.</p>
+        </div>
+
+        <div id="orders-table-wrapper" class="table-responsive">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th scope="col">Order ID</th>
+                <th scope="col">Customer Name</th>
+                <th scope="col">Product</th>
+                <th scope="col">Order Date</th>
+                <th scope="col">Current Status</th>
+                <th scope="col" style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Order Details & Status Update Slide-Over Drawer -->
+  <div id="order-drawer-backdrop" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-order-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-primary);">Order Details &amp; Status</span>
+          <h2 id="drawer-order-title">ORD-—</h2>
+        </div>
+        <button type="button" id="close-drawer-btn" class="btn-icon" aria-label="Close order details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Update Order Status Form -->
+        <section class="drawer-section drawer-section--highlight" aria-label="Update order status">
+          <h3 class="drawer-section-title">Update Order Status</h3>
+          <form id="status-update-form" class="status-update-form" novalidate>
+            <div class="form-group">
+              <label for="update-status-select" class="form-label">New Status</label>
+              <select id="update-status-select" name="status" class="select-field" required>
+                <option value="Order Placed">Order Placed</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="update-status-message" class="form-label">Status Update Message (Optional)</label>
+              <textarea
+                id="update-status-message"
+                name="message"
+                rows="3"
+                class="textarea-field"
+                placeholder="e.g. Package departed Austin distribution hub."
+              ></textarea>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <a id="drawer-public-track-link" href="/track.html" target="_blank" rel="noopener noreferrer" style="font-size:0.84375rem; font-weight:600; color:var(--accent-primary);">
+                Preview Customer View &rarr;
+              </a>
+              <button type="submit" id="save-status-btn" class="btn btn-primary">
+                Save Status Update
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Full Order Information -->
+        <section class="drawer-section" aria-label="Complete order information">
+          <h3 class="drawer-section-title">Order Information</h3>
+          <div id="drawer-order-details" class="drawer-info-grid"></div>
+        </section>
+
+        <!-- Order Status History -->
+        <section class="drawer-section" aria-label="Order status history">
+          <h3 class="drawer-section-title">Status History</h3>
+          <div id="drawer-history-loading" style="display:flex; align-items:center; gap:8px; color:var(--text-muted); font-size:0.9rem;" hidden>
+            <span class="spinner"></span> Loading status history...
+          </div>
+          <ol id="drawer-history-list" class="history-timeline"></ol>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create New Order Modal -->
+  <div id="create-order-backdrop" class="modal-backdrop modal-backdrop--center" hidden role="dialog" aria-modal="true" aria-labelledby="create-order-title">
+    <div class="dialog-panel">
+      <div class="drawer-header">
+        <h2 id="create-order-title">Create New Order</h2>
+        <button type="button" id="close-create-order-btn" class="btn-icon" aria-label="Close create order modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="create-order-alert" class="alert alert-error" hidden role="alert"></div>
+        <form id="create-order-form" class="status-update-form" novalidate>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="new-order-id" class="form-label">Order ID *</label>
+              <input id="new-order-id" type="text" class="input-field" placeholder="ORD-10302" required>
+            </div>
+            <div class="form-group">
+              <label for="new-order-status" class="form-label">Initial Status</label>
+              <select id="new-order-status" class="select-field">
+                <option value="Order Placed">Order Placed</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Processing">Processing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="new-customer-name" class="form-label">Customer Name *</label>
+              <input id="new-customer-name" type="text" class="input-field" placeholder="Jordan Lee" required>
+            </div>
+            <div class="form-group">
+              <label for="new-customer-email" class="form-label">Customer Email *</label>
+              <input id="new-customer-email" type="email" class="input-field" placeholder="jordan@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="new-product-name" class="form-label">Product Name *</label>
+            <input id="new-product-name" type="text" class="input-field" placeholder="Wireless Mechanical Keyboard" required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="new-quantity" class="form-label">Quantity *</label>
+              <input id="new-quantity" type="number" min="1" value="1" class="input-field" required>
+            </div>
+            <div class="form-group">
+              <label for="new-total-amount" class="form-label">Total Amount (USD)</label>
+              <input id="new-total-amount" type="number" step="0.01" min="0" class="input-field" placeholder="149.99">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="new-expected-delivery" class="form-label">Expected Delivery Date</label>
+              <input id="new-expected-delivery" type="date" class="input-field">
+            </div>
+            <div class="form-group">
+              <label for="new-product-image" class="form-label">Product Image URL</label>
+              <input id="new-product-image" type="url" class="input-field" placeholder="https://...">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="new-shipping-address" class="form-label">Shipping Address *</label>
+            <input id="new-shipping-address" type="text" class="input-field" placeholder="123 Oak Street, Austin, TX 78701" required>
+          </div>
+
+          <div class="form-group">
+            <label for="new-initial-message" class="form-label">Initial History Message</label>
+            <input id="new-initial-message" type="text" class="input-field" value="Order placed and received by OrderPulse.">
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:6px;">
+            <button type="button" id="cancel-create-order-btn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" id="submit-create-order-btn" class="btn btn-primary">Create Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/adminDashboard.js"></script>
+</body>
+</html>

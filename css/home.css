@@ -1,0 +1,272 @@
+/* Home Page Styles — Inspired by OrderPulse Reference Design */
+.home-main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 44px 0 36px;
+  background-color: var(--bg-primary);
+}
+
+/* Soft Bottom Mint Wave Backdrop */
+.home-wave-backdrop {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 230px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.home-wave-backdrop svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.home-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero Section */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 36px;
+  padding-top: 8px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-secondary);
+  color: #24786F;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  margin: 0 0 18px;
+  font-size: clamp(2.25rem, 4.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.hero-title-accent {
+  display: block;
+  color: var(--accent-primary);
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--text-secondary);
+  max-width: 470px;
+  line-height: 1.6;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-illustration {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+
+/* Floating Tracking Card */
+.tracking-card-wrap {
+  max-width: 680px;
+  margin: 22px auto 0;
+}
+
+.tracking-card {
+  background-color: var(--bg-primary);
+  border: 1px solid rgba(226, 232, 234, 0.9);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 22px 26px 24px;
+}
+
+.tracking-card-label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.tracking-form-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.tracking-form-row .input-wrapper {
+  flex: 1;
+}
+
+.tracking-input {
+  height: 48px;
+  border-radius: 10px;
+  font-size: 0.96875rem;
+}
+
+.tracking-submit-btn {
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 10px;
+  font-size: 0.96875rem;
+}
+
+.tracking-form-error {
+  margin-top: 8px;
+}
+
+/* 4-Step Horizontal Progress Illustration */
+.home-steps {
+  max-width: 780px;
+  margin: 44px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+}
+
+.home-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 10px;
+}
+
+/* Connecting horizontal line between step icons */
+.home-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: calc(50% + 34px);
+  width: calc(100% - 68px);
+  height: 1.5px;
+  background-color: var(--border-color);
+}
+
+.home-step-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  border: 1.5px solid #9BD2CC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-base), border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.home-step:hover .home-step-circle {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  background-color: var(--bg-soft);
+}
+
+.home-step-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Bottom Tagline */
+.home-tagline-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.home-tagline-line {
+  width: 110px;
+  height: 1px;
+  background-color: var(--border-color);
+}
+
+.home-tagline {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .hero-subtitle {
+    margin: 0 auto;
+  }
+
+  .hero-illustration {
+    max-width: 340px;
+  }
+
+  .tracking-card-wrap {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-main {
+    padding: 28px 0 32px;
+  }
+
+  .tracking-card {
+    padding: 18px;
+  }
+
+  .tracking-form-row {
+    flex-direction: column;
+  }
+
+  .tracking-submit-btn {
+    width: 100%;
+  }
+
+  .home-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 12px;
+    margin-top: 34px;
+  }
+
+  .home-step:not(:last-child)::after {
+    display: none;
+  }
+
+  .home-tagline-line {
+    width: 56px;
+  }
+}
